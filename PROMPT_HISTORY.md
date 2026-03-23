@@ -28,3 +28,10 @@
 - .gitignore 파일 생성 요청 (OS, 에디터, 로그, node_modules, 환경변수, 빌드 결과물 제외)
 - 요청 내역 파일(PROMPT_HISTORY.md) 생성 요청
 - "Initial commit : Add profile website" 메시지로 최초 커밋 요청
+
+---
+
+### GitHub 원격 저장소 연결 및 푸시
+- PROMPT_HISTORY.md 업데이트 후 커밋 요청
+- 원격 저장소(origin) 추가 요청: https://github.com/sungwoo89/my-profile-site.git
+- main 브랜치로 푸시 요청
