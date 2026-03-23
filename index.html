@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>swy - 풀스택 개발자</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10% { transform: translateX(-4px); }
+            20% { transform: translateX(4px); }
+            30% { transform: translateX(-4px); }
+            40% { transform: translateX(4px); }
+            50% { transform: translateX(-4px); }
+            60% { transform: translateX(4px); }
+            70% { transform: translateX(-4px); }
+            80% { transform: translateX(4px); }
+            90% { transform: translateX(-4px); }
+        }
+
+        .project-card {
+            transition: all 0.4s ease;
+            border-color: rgb(31, 41, 55);
+            background-color: rgb(17, 24, 39);
+        }
+
+        .project-card:hover {
+            animation: shake 0.4s ease-in-out;
+            transform: scale(1.05) translateY(-10px);
+            border-color: rgb(34, 211, 238);
+            background-color: rgba(15, 23, 42, 0.8);
+            box-shadow: 0 25px 50px rgba(0, 255, 255, 0.3), 0 0 30px rgba(34, 211, 238, 0.2);
+        }
+
+        .project-card:hover h3 {
+            color: rgb(56, 189, 248);
+        }
+
+        .project-card:hover .tech-tag {
+            background-color: rgba(34, 211, 238, 0.2);
+            border-color: rgba(34, 211, 238, 0.5);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 부드러운 스크롤 */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-black text-white">
+
+    <!-- Header / Navigation -->
+    <header class="fixed top-0 w-full bg-black/80 backdrop-blur-md z-50 border-b border-gray-800">
+        <nav class="px-4 py-4 flex items-center justify-center relative">
+            <div class="absolute left-4 text-4xl font-bold text-cyan-400">swy</div>
+
+            <!-- Desktop Menu -->
+            <ul class="hidden md:flex gap-12 items-center">
+                <li><a href="#about" class="hover:text-cyan-400 transition">About</a></li>
+                <li><a href="#tech" class="hover:text-cyan-400 transition">Tech Stack</a></li>
+                <li><a href="#projects" class="hover:text-cyan-400 transition">Projects</a></li>
+                <li><a href="#contact" class="hover:text-cyan-400 transition">Contact</a></li>
+            </ul>
+
+            <!-- Mobile Menu Button -->
+            <button id="menuBtn" class="md:hidden text-cyan-400 absolute right-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-gray-800 bg-black">
+            <ul class="flex flex-col gap-4 p-4">
+                <li><a href="#about" class="hover:text-cyan-400 transition">About</a></li>
+                <li><a href="#tech" class="hover:text-cyan-400 transition">Tech Stack</a></li>
+                <li><a href="#projects" class="hover:text-cyan-400 transition">Projects</a></li>
+                <li><a href="#contact" class="hover:text-cyan-400 transition">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-4 bg-gradient-to-b from-gray-900 to-black">
+        <div class="container mx-auto text-center fade-in">
+            <h1 class="text-5xl md:text-7xl font-bold mb-4">swy</h1>
+            <h2 class="text-2xl md:text-3xl text-cyan-400 mb-6">풀스택 개발자</h2>
+            <p class="text-lg text-gray-300 mb-8">스타트업에서 일하고 있는 8년차 개발자입니다.</p>
+            <div class="flex gap-4 justify-center">
+                <a href="#projects" class="px-8 py-3 bg-cyan-500 hover:bg-cyan-600 rounded-lg font-semibold transition">
+                    프로젝트 보기
+                </a>
+                <a href="#contact" class="px-8 py-3 border-2 border-cyan-500 text-cyan-400 hover:bg-cyan-500/10 rounded-lg font-semibold transition">
+                    연락하기
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 bg-gradient-to-br from-blue-900 via-black to-purple-900">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold mb-12 text-center fade-in">About Me</h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="flex justify-center fade-in">
+                    <div class="w-56 h-56 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-full flex items-center justify-center shadow-2xl">
+                        <svg class="w-32 h-32 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <p class="text-gray-200 text-lg leading-relaxed mb-6">
+                        안녕하세요. 저는 스타트업 환경에서 8년간 경험을 쌓은 풀스택 개발자입니다.
+                    </p>
+                    <p class="text-gray-200 text-lg leading-relaxed mb-6">
+                        백엔드부터 프론트엔드까지 다양한 기술을 활용하여 제품을 구축하고 있습니다.
+                        새로운 기술에 빠르게 적응하고, 사용자 중심의 솔루션을 만드는 것을 좋아합니다.
+                    </p>
+                    <p class="text-gray-200 text-lg leading-relaxed">
+                        도전적인 프로젝트와 협력할 기회를 항상 환영합니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section id="tech" class="py-20 px-4 bg-gray-950">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold mb-12 text-center fade-in">Tech Stack</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="fade-in bg-gray-900 p-6 rounded-lg border border-gray-800 hover:border-cyan-500 transition text-center">
+                    <div class="text-4xl mb-3">☕</div>
+                    <h3 class="font-semibold text-cyan-400">JAVA</h3>
+                </div>
+                <div class="fade-in bg-gray-900 p-6 rounded-lg border border-gray-800 hover:border-cyan-500 transition text-center">
+                    <div class="text-4xl mb-3">🍃</div>
+                    <h3 class="font-semibold text-cyan-400">Spring Boot</h3>
+                </div>
+                <div class="fade-in bg-gray-900 p-6 rounded-lg border border-gray-800 hover:border-cyan-500 transition text-center">
+                    <div class="text-4xl mb-3">🌐</div>
+                    <h3 class="font-semibold text-cyan-400">HTML</h3>
+                </div>
+                <div class="fade-in bg-gray-900 p-6 rounded-lg border border-gray-800 hover:border-cyan-500 transition text-center">
+                    <div class="text-4xl mb-3">✨</div>
+                    <h3 class="font-semibold text-cyan-400">JavaScript</h3>
+                </div>
+                <div class="fade-in bg-gray-900 p-6 rounded-lg border border-gray-800 hover:border-cyan-500 transition text-center">
+                    <div class="text-4xl mb-3">⚛️</div>
+                    <h3 class="font-semibold text-cyan-400">React</h3>
+                </div>
+                <div class="fade-in bg-gray-900 p-6 rounded-lg border border-gray-800 hover:border-cyan-500 transition text-center">
+                    <div class="text-4xl mb-3">▲</div>
+                    <h3 class="font-semibold text-cyan-400">Next.js</h3>
+                </div>
+                <div class="fade-in bg-gray-900 p-6 rounded-lg border border-gray-800 hover:border-cyan-500 transition text-center">
+                    <div class="text-4xl mb-3">🗄️</div>
+                    <h3 class="font-semibold text-cyan-400">MySQL</h3>
+                </div>
+                <div class="fade-in bg-gray-900 p-6 rounded-lg border border-gray-800 hover:border-cyan-500 transition text-center">
+                    <div class="text-4xl mb-3">🔧</div>
+                    <h3 class="font-semibold text-cyan-400">더 많은 기술</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 px-4 bg-black">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold mb-12 text-center fade-in">My Projects</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Project Card 1 -->
+                <div class="project-card rounded-lg overflow-hidden border">
+                    <div class="h-40 bg-gradient-to-br from-cyan-500 to-blue-600"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-cyan-400">이커머스 플랫폼</h3>
+                        <p class="text-gray-300 mb-4">
+                            Spring Boot와 React를 활용한 풀스택 이커머스 플랫폼 개발
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag px-3 py-1 bg-gray-800 rounded text-sm text-gray-300 border border-gray-700 transition">Spring Boot</span>
+                            <span class="tech-tag px-3 py-1 bg-gray-800 rounded text-sm text-gray-300 border border-gray-700 transition">React</span>
+                            <span class="tech-tag px-3 py-1 bg-gray-800 rounded text-sm text-gray-300 border border-gray-700 transition">MySQL</span>
+                        </div>
+                        <a href="#" class="inline-block px-4 py-2 bg-cyan-500 hover:bg-cyan-600 rounded text-sm font-semibold transition">
+                            보기
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project Card 2 -->
+                <div class="project-card rounded-lg overflow-hidden border">
+                    <div class="h-40 bg-gradient-to-br from-purple-500 to-pink-600"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-cyan-400">실시간 알림 시스템</h3>
+                        <p class="text-gray-300 mb-4">
+                            WebSocket 기반의 실시간 푸시 알림 시스템 구축
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag px-3 py-1 bg-gray-800 rounded text-sm text-gray-300 border border-gray-700 transition">Java</span>
+                            <span class="tech-tag px-3 py-1 bg-gray-800 rounded text-sm text-gray-300 border border-gray-700 transition">WebSocket</span>
+                            <span class="tech-tag px-3 py-1 bg-gray-800 rounded text-sm text-gray-300 border border-gray-700 transition">Redis</span>
+                        </div>
+                        <a href="#" class="inline-block px-4 py-2 bg-cyan-500 hover:bg-cyan-600 rounded text-sm font-semibold transition">
+                            보기
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project Card 3 -->
+                <div class="project-card rounded-lg overflow-hidden border">
+                    <div class="h-40 bg-gradient-to-br from-emerald-500 to-green-600"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-cyan-400">데이터 분석 대시보드</h3>
+                        <p class="text-gray-300 mb-4">
+                            Next.js와 Chart.js를 활용한 실시간 데이터 분석 대시보드
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag px-3 py-1 bg-gray-800 rounded text-sm text-gray-300 border border-gray-700 transition">Next.js</span>
+                            <span class="tech-tag px-3 py-1 bg-gray-800 rounded text-sm text-gray-300 border border-gray-700 transition">Chart.js</span>
+                            <span class="tech-tag px-3 py-1 bg-gray-800 rounded text-sm text-gray-300 border border-gray-700 transition">JavaScript</span>
+                        </div>
+                        <a href="#" class="inline-block px-4 py-2 bg-cyan-500 hover:bg-cyan-600 rounded text-sm font-semibold transition">
+                            보기
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 bg-gray-950">
+        <div class="container mx-auto text-center fade-in">
+            <h2 class="text-4xl font-bold mb-8">Get In Touch</h2>
+            <p class="text-gray-300 text-lg mb-8">
+                새로운 기회와 협력에 항상 열려있습니다.
+            </p>
+            <a href="mailto:sungwoo9026@naver.com" class="inline-block px-8 py-4 bg-cyan-500 hover:bg-cyan-600 rounded-lg font-semibold text-lg transition">
+                ✉️ sungwoo9026@naver.com
+            </a>
+            <div class="flex gap-6 justify-center mt-12">
+                <a href="#" class="text-gray-400 hover:text-cyan-400 transition">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.834 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-cyan-400 transition">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-4 bg-black border-t border-gray-800 text-center text-gray-500">
+        <p>&copy; 2024 swy. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+
+</body>
+</html>
